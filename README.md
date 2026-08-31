@@ -6,12 +6,11 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-concluído-brightgreen)
 
-Projeto de portfólio em **modelagem de dados relacional**: a partir de um
-estudo de caso de negócio, elabora o Diagrama Entidade-Relacionamento
-(DER), formaliza as decisões de modelagem e implementa o modelo completo
-em **PostgreSQL**, com scripts organizados como uma migração profissional
-(schema → tabelas → índices → dados de exemplo → views → consultas
-analíticas).
+Projeto oriundo do curso **Google Data Analytics Professional**, desenvolvido para do módulo de **modelagem de dados relacional**, onde: a partir de um
+estudo de caso de negócio fictício, deve-se elabora o Diagrama Entidade-Relacionamento
+(DER), formalizando as decisões de modelagem e implementando o modelo completo
+em **PostgreSQL**, com scripts organizados em formatação profissional
+**(schema → tabelas → índices → dados de exemplo → views → consultas analíticas)**.
 
 > **Domínio:** uma clínica médica precisa relacionar **pacientes** e
 > **médicos** por meio de **consultas**, sabendo que um paciente pode ser
@@ -277,10 +276,10 @@ autenticação por papéis) — em
 
 ## 👤 Autor
 
-**Carlos** — Análise de Dados & Modelagem de Banco de Dados
-📧 advcarlos.tributario@gmail.com
+**Carlos Eduardo dos S. Soares** — Análise de Dados & Modelagem de Banco de Dados
+📧 devcadu.soares@outlook.com
 
 ---
 
-Projeto de portfólio com fins educacionais/demonstrativos. Distribuído
-sob a licença [MIT](LICENSE).
+Projeto com fins educacionais/demonstrativos. 
+Distribuído sob a licença [MIT](LICENSE).

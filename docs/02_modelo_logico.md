@@ -43,42 +43,42 @@ atualizar nas demais).
 
 ### `paciente`
 
-| Coluna              | Tipo          | Regras                                   |
-|---------------------|---------------|-------------------------------------------|
+| Coluna              | Tipo          | Regras                                     |
+|---------------------|---------------|--------------------------------------------|
 | `id_paciente`       | `BIGINT`      | PK, `GENERATED ALWAYS AS IDENTITY`         |
 | `nome_paciente`     | `VARCHAR(100)`| `NOT NULL`                                 |
-| `cpf`                | `VARCHAR(11)` | `NOT NULL`, `UNIQUE`, formato `[0-9]{11}` |
+| `cpf`               | `VARCHAR(11)` | `NOT NULL`, `UNIQUE`, formato `[0-9]{11}`  |
 | `data_nascimento`   | `DATE`        | `NOT NULL`, não pode ser data futura       |
-| `sexo`               | `CHAR(1)`     | `M`, `F` ou `O`                            |
+| `sexo`              | `CHAR(1)`     | `M`, `F` ou `O`                            |
 | `telefone_paciente` | `VARCHAR(20)` | opcional                                   |
 | `email_paciente`    | `VARCHAR(150)`| opcional                                   |
-| `endereco`           | `VARCHAR(255)`| opcional                                   |
+| `endereco`          | `VARCHAR(255)`| opcional                                   |
 | `data_cadastro`     | `TIMESTAMPTZ` | `NOT NULL`, default `CURRENT_TIMESTAMP`    |
 
 ### `medico`
 
-| Coluna                 | Tipo          | Regras                            |
-|------------------------|---------------|------------------------------------|
-| `id_medico`            | `BIGINT`      | PK, `GENERATED ALWAYS AS IDENTITY`  |
-| `nome_medico`          | `VARCHAR(100)`| `NOT NULL`                          |
-| `crm`                   | `VARCHAR(20)` | `NOT NULL`, `UNIQUE`                |
-| `telefone_medico`      | `VARCHAR(20)` | opcional                            |
-| `email_medico`         | `VARCHAR(150)`| opcional                            |
-| `especialidade_medico` | `VARCHAR(100)`| `NOT NULL`                          |
+| Coluna                 | Tipo          | Regras                                  |
+|------------------------|---------------|-----------------------------------------|
+| `id_medico`            | `BIGINT`      | PK, `GENERATED ALWAYS AS IDENTITY`      |
+| `nome_medico`          | `VARCHAR(100)`| `NOT NULL`                              |
+| `crm`                   | `VARCHAR(20)` | `NOT NULL`, `UNIQUE`                   |
+| `telefone_medico`      | `VARCHAR(20)` | opcional                                |
+| `email_medico`         | `VARCHAR(150)`| opcional                                |
+| `especialidade_medico` | `VARCHAR(100)`| `NOT NULL`                              |
 | `data_cadastro`        | `TIMESTAMPTZ` | `NOT NULL`, default `CURRENT_TIMESTAMP` |
 
 ### `consulta`
 
-| Coluna              | Tipo           | Regras                                        |
-|---------------------|----------------|-------------------------------------------------|
-| `id_consulta`       | `BIGINT`       | PK, `GENERATED ALWAYS AS IDENTITY`               |
-| `id_paciente`       | `BIGINT`       | FK → `paciente`, `NOT NULL`                      |
-| `id_medico`         | `BIGINT`       | FK → `medico`, `NOT NULL`                        |
+| Coluna              | Tipo           | Regras                                            |
+|---------------------|----------------|---------------------------------------------------|
+| `id_consulta`       | `BIGINT`       | PK, `GENERATED ALWAYS AS IDENTITY`                |
+| `id_paciente`       | `BIGINT`       | FK → `paciente`, `NOT NULL`                       |
+| `id_medico`         | `BIGINT`       | FK → `medico`, `NOT NULL`                         |
 | `data_consulta`     | `DATE`         | `NOT NULL`                                        |
 | `hora_consulta`     | `TIME`         | `NOT NULL`                                        |
 | `motivo_consulta`   | `VARCHAR(255)` | opcional                                          |
-| `diagnostico`        | `VARCHAR(255)` | opcional (preenchido após o atendimento)          |
-| `observacoes`        | `TEXT`         | opcional, tamanho livre                           |
+| `diagnostico`        | `VARCHAR(255)` | opcional (preenchido após o atendimento)         |
+| `observacoes`        | `TEXT`         | opcional, tamanho livre                          |
 | `status_consulta`   | `VARCHAR(20)`  | `NOT NULL`, default `'AGENDADA'`, valor restrito  |
 | `data_cadastro`     | `TIMESTAMPTZ`  | `NOT NULL`, default `CURRENT_TIMESTAMP`           |
 

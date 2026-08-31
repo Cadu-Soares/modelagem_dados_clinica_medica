@@ -15,7 +15,7 @@ Cadastro dos pacientes da clínica médica.
 | Coluna              | Tipo            | PK/FK/UK | NN  | Descrição                                                   |
 |---------------------|-----------------|:--------:|:---:|---------------------------------------------------------------|
 | `id_paciente`       | `BIGINT`        | PK       | ✔   | Identificador único do paciente, gerado pelo PostgreSQL.       |
-| `nome_paciente`     | `VARCHAR(100)`  |          | ✔   | Nome completo do paciente.                                     |
+| `nome_paciente`     | `VARCHAR(100)`  |          | ✔   | Nome completo do  paciente.                                     |
 | `cpf`                | `VARCHAR(11)`   | UK       | ✔   | CPF, somente dígitos (sem pontuação). Ver `ck_paciente_cpf`.   |
 | `data_nascimento`   | `DATE`          |          | ✔   | Data de nascimento; não pode ser posterior a hoje.             |
 | `sexo`               | `CHAR(1)`       |          |     | `M`, `F` ou `O` (outro / não informado).                       |

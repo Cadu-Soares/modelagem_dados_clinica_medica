@@ -18,11 +18,11 @@ associativa**. O próprio enunciado do problema já indica seu nome natural:
 
 ## 2. Entidades e cardinalidades
 
-| Entidade    | Papel                        | Cardinalidade com Consulta |
+| Entidade    | Papel                         | Cardinalidade com Consulta  |
 |-------------|-------------------------------|-----------------------------|
 | `Paciente`  | Entidade forte                | 1 : N                       |
 | `Médico`    | Entidade forte                | 1 : N                       |
-| `Consulta`  | Entidade associativa (fraca)  | —                            |
+| `Consulta`  | Entidade associativa (fraca)  | —                           |
 
 ```
 PACIENTE 1 ────< N  CONSULTA  N >──── 1 MÉDICO

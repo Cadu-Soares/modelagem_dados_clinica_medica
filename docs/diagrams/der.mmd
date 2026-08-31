@@ -1,0 +1,43 @@
+%% =============================================================
+%% Clínica Médica — Diagrama Entidade-Relacionamento (as code)
+%% Renderiza nativamente no GitHub (arquivos .md com bloco ```mermaid)
+%% Fonte de verdade: sql/01_ddl/*.sql
+%% =============================================================
+erDiagram
+    PACIENTE ||--o{ CONSULTA : "possui (1:N)"
+    MEDICO   ||--o{ CONSULTA : "realiza (1:N)"
+
+    PACIENTE {
+        bigint id_paciente PK
+        varchar nome_paciente
+        varchar cpf UK "11 dígitos"
+        date data_nascimento
+        char sexo "M, F ou O"
+        varchar telefone_paciente
+        varchar email_paciente
+        varchar endereco
+        timestamptz data_cadastro
+    }
+
+    MEDICO {
+        bigint id_medico PK
+        varchar nome_medico
+        varchar crm UK
+        varchar telefone_medico
+        varchar email_medico
+        varchar especialidade_medico
+        timestamptz data_cadastro
+    }
+
+    CONSULTA {
+        bigint id_consulta PK
+        bigint id_paciente FK
+        bigint id_medico FK
+        date data_consulta
+        time hora_consulta
+        varchar motivo_consulta
+        varchar diagnostico
+        text observacoes
+        varchar status_consulta "AGENDADA | CONFIRMADA | REALIZADA | CANCELADA | NAO_COMPARECEU"
+        timestamptz data_cadastro
+    }

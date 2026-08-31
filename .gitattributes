@@ -1,0 +1,16 @@
+# =========================================================
+# Normaliza terminação de linha independentemente do SO de
+# quem clona o repositório (evita CRLF quebrando scripts
+# shell dentro de containers Linux).
+# =========================================================
+
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+*.png  binary
+*.pdf  binary

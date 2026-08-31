@@ -1,0 +1,37 @@
+# =========================================================
+# Clínica Médica — ambiente PostgreSQL descartável para
+# desenvolvimento, testes e demonstração do modelo de dados.
+#
+# Uso:
+#   1) cp .env.example .env
+#   2) docker compose up -d
+#   3) psql "postgresql://<user>:<senha>@localhost:5432/clinica_medica"
+#
+# Na primeira subida, o Postgres executa automaticamente todos
+# os scripts em sql/ (schema, tabelas, índices, comentários,
+# dados de exemplo e views) via scripts/docker-init.sh.
+# =========================================================
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: clinica_medica_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clinica_medica}
+      POSTGRES_USER: ${POSTGRES_USER:-clinica_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-troque_esta_senha}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d/sql:ro
+      - ./scripts/docker-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-clinica_admin} -d ${POSTGRES_DB:-clinica_medica}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: clinica_medica_pgdata

@@ -1,0 +1,66 @@
+name: Validar schema PostgreSQL
+
+# Executa, a cada push/PR, todo o script de inicialização
+# (sql/run_all.sql) contra um PostgreSQL descartável, garantindo que
+# o schema, os dados de exemplo e a view continuam válidos.
+on:
+  push:
+    paths:
+      - "sql/**"
+      - ".github/workflows/validate-sql.yml"
+  pull_request:
+    paths:
+      - "sql/**"
+      - ".github/workflows/validate-sql.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: clinica_medica
+          POSTGRES_USER: clinica_admin
+          POSTGRES_PASSWORD: ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clinica_admin -d clinica_medica"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: clinica_admin
+      PGPASSWORD: ci_password
+      PGDATABASE: clinica_medica
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente psql
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Aplicar schema + dados de exemplo (sql/run_all.sql)
+        run: psql -v ON_ERROR_STOP=1 -f sql/run_all.sql
+
+      - name: Executar consultas analíticas de validação
+        run: psql -v ON_ERROR_STOP=1 -f sql/04_queries/01_consultas_analiticas.sql
+
+      - name: Conferir contagem mínima de registros
+        run: |
+          psql -v ON_ERROR_STOP=1 -Atc "
+            SELECT CASE WHEN
+              (SELECT COUNT(*) FROM clinica.paciente) > 0 AND
+              (SELECT COUNT(*) FROM clinica.medico)   > 0 AND
+              (SELECT COUNT(*) FROM clinica.consulta) > 0
+            THEN 'OK' ELSE 'FALHOU' END;
+          " | grep -q OK
